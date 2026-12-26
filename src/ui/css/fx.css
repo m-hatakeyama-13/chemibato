@@ -1,0 +1,68 @@
+/* 演出：飛び出す数字・ゆれ・光の玉・紙ふぶき。面のはじめと結果の板、クイズ */
+@keyframes rise { from { opacity: 0; transform: translate(-50%, 10px) scale(0.4); } 16% { opacity: 1; transform: translate(-50%, -8px) scale(1.4); } 32% { transform: translate(-50%, -8px) scale(1); } 75% { opacity: 1; } to { opacity: 0; transform: translate(-50%, -48px) scale(1); } }
+.shake { animation: shake 0.3s; }
+@keyframes shake { 25% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 75% { transform: translateX(-3px); } }
+.quake { animation: quake 0.3s; }
+@keyframes quake { 20% { transform: translate(7px, 3px); } 40% { transform: translate(-6px, -3px); } 60% { transform: translate(4px, 2px); } 80% { transform: translate(-2px, -1px); } }
+.flash { animation: flash 0.9s; }
+@keyframes flash { 10% { filter: brightness(3.4) saturate(0.3); } 100% { filter: none; } }
+.burst { position: absolute; width: 12px; height: 12px; margin: -6px; border-radius: 50%; z-index: 20; pointer-events: none; background: #fff; animation: burst 0.55s ease-out forwards; }
+.burst.sun { animation-duration: 0.9s; }
+@keyframes burst { from { box-shadow: 0 0 0 0 rgba(255, 230, 150, 0.95), 0 0 0 0 rgba(255, 150, 60, 0.75); opacity: 1; } to { box-shadow: 0 0 0 54px rgba(255, 230, 150, 0), 0 0 0 96px rgba(255, 150, 60, 0); opacity: 0; } }
+.hurt-flash { position: absolute; inset: 0; pointer-events: none; z-index: 15; opacity: 0; background: radial-gradient(ellipse at center, transparent 40%, rgba(255, 40, 70, 0.6)); }
+.hurt-flash.on { animation: hurt 0.45s ease-out; }
+@keyframes hurt { 15% { opacity: 1; } 100% { opacity: 0; } }
+.confetti { position: fixed; inset: 0; z-index: 80; pointer-events: none; overflow: hidden; }
+.confetti i { position: absolute; top: -20px; border-radius: 2px; animation: fall linear forwards; }
+@keyframes fall { to { transform: translate(var(--x), 105vh) rotate(var(--r)); } }
+@media (prefers-reduced-motion: reduce) { .confetti { display: none; } .quake, .flash { animation: none; } }
+
+/* 面のはじめ */
+.card.intro { background: radial-gradient(300px 220px at 50% 90px, color-mix(in srgb, var(--w) 45%, transparent), transparent 72%), linear-gradient(180deg, #232b6c, var(--s1) 240px); }
+.intro-tag { align-self: center; font-size: 12px; font-weight: 900; letter-spacing: 0.16em; color: #06122c; background: var(--w); padding: 3px 14px; border-radius: 99px; }
+.boss .intro-tag { background: var(--gold); }
+.intro-face { position: relative; font-size: 76px; line-height: 1.1; filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.5)); }
+
+/* 結果 */
+.result-title { font-size: 52px; font-weight: 900; line-height: 1; letter-spacing: 0.06em; animation: banner 0.55s var(--pop); }
+.result.win .result-title { background: linear-gradient(180deg, #fff6c9, var(--gold) 55%, #ff9a2e); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.35)) drop-shadow(0 0 20px rgba(255, 204, 61, 0.55)); }
+.result.lose .result-title { color: var(--mute); font-size: 40px; }
+.result.win { background: radial-gradient(320px 220px at 50% 70px, rgba(255, 204, 61, 0.32), transparent 72%), linear-gradient(180deg, #232b6c, var(--s1) 220px); }
+.result-stars .stars { gap: 8px; }
+.result-stars .ic { width: 56px; height: 56px; }
+.result-stars .on { animation: starpop 0.5s var(--pop) backwards; filter: drop-shadow(0 4px 0 var(--gold-d)) drop-shadow(0 0 14px rgba(255, 204, 61, 0.7)); }
+.result-stars .ic:nth-child(1) { animation-delay: 0.35s; } .result-stars .ic:nth-child(2) { animation-delay: 0.6s; transform: translateY(-8px); } .result-stars .ic:nth-child(3) { animation-delay: 0.85s; }
+@keyframes starpop { from { transform: scale(0) rotate(-140deg); opacity: 0; } }
+.quiz-score { color: var(--gold); font-weight: 800; }
+
+/* 質問とクイズ */
+.btn.choice { flex-direction: column; gap: 2px; padding: 12px; min-height: 56px; }
+.btn.choice small { font-weight: 500; color: var(--dim); font-size: 12.5px; }
+.btn.choice.row { flex-direction: row; justify-content: flex-start; text-align: left; gap: 12px; font-size: 15px; font-weight: 700; line-height: 1.4; }
+.choice-mark { flex: none; width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; background: rgba(0, 0, 0, 0.3); font-weight: 900; font-size: 14px; color: var(--accent); }
+.choice-text { flex: 1; min-width: 0; }
+.btn.choice.right { --c: var(--good); --d: var(--good-d); --ink: #04210f; animation: correct 0.4s var(--pop); }
+.btn.choice.wrong { --c: var(--bad); --d: var(--bad-d); --ink: #fff; animation: shake 0.3s; }
+.btn.choice.right .choice-mark, .btn.choice.wrong .choice-mark { color: #fff; }
+@keyframes correct { 40% { transform: scale(1.04); } }
+.btn.choice:disabled { opacity: 1; }
+.btn.choice:disabled:not(.right):not(.wrong) { opacity: 0.45; }
+.quiz-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.quiz-dots { display: flex; gap: 5px; }
+.quiz-dots i { width: 22px; height: 8px; border-radius: 99px; background: rgba(255, 255, 255, 0.16); }
+.quiz-dots i.now { background: var(--accent); } .quiz-dots i.ok { background: var(--good); } .quiz-dots i.ng { background: var(--bad); }
+.quiz-q { font-weight: 800; font-size: 17px; text-align: left; line-height: 1.6; padding: 4px 2px; }
+.quiz-why { box-shadow: inset 3px 0 0 var(--good); animation: unfold 0.25s ease-out; }
+.quiz-why.miss { box-shadow: inset 3px 0 0 var(--bad); }
+.quiz-why b { font-size: 16px; color: #fff; }
+.rx-eq { font-size: 17px; font-weight: 900; color: var(--accent); line-height: 1.5; word-break: break-word; background: rgba(0, 0, 0, 0.28); border-radius: var(--r-m); padding: 12px; }
+.rx-line { font-size: 13px; color: var(--accent); margin-top: 4px; }
+.chip.kind.exam { background: color-mix(in srgb, var(--gold) 20%, transparent); color: var(--gold); }
+.chip.kind.life { background: color-mix(in srgb, var(--good) 20%, transparent); color: var(--good); }
+.pick-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-height: 46vh; overflow: auto; padding-bottom: 4px; }
+.btn.pick { flex-direction: column; gap: 1px; padding: 8px 2px; width: 100%; }
+.btn.pick small { font-size: 11px; font-weight: 500; color: var(--dim); }
+.memo-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.memo-swap { border: 0; background: rgba(255, 255, 255, 0.1); color: var(--dim); font: inherit; font-size: 11.5px; font-weight: 700; padding: 5px 10px; border-radius: 99px; cursor: pointer; }
+.card-section.exam.easy { box-shadow: inset 3px 0 0 var(--good); }
+.card-section.exam.easy p { line-height: 1.75; }

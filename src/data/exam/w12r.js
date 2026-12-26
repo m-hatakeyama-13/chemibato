@@ -1,0 +1,102 @@
+// 世界12の世界・反応・面・確認クイズ（受験編：高分子・糖・アミノ酸の世界）。書き方は w6r.js と同じ
+// 面は w12s.js（合成高分子）と w12t.js（糖・アミノ酸・ビニロン・ボス）、確認クイズは w12q.js・w12u.js に分けてある（1ファイル400行まで）
+// 高分子の式（n のつく式）は free: true にしている。札1枚は「その高分子のかたまり1つ」を表し、材料とできるものの数は札の枚数で書いている
+
+export const WORLD = { id: 12, name: '高分子・糖・アミノ酸の世界', exam: true, adds: [],
+  blurb: '小さな分子が何千個もつながった巨大な分子。プラスチックと繊維とゴム、そして体をつくる糖とタンパク質。' };
+
+export const REACTIONS = [
+  // ── 合成高分子 ──
+  { id: 'r_vinyl_chloride_make', unit: '合成高分子', name: 'アセチレンへの塩化水素の付加', eq: 'CH≡CH + HCl → CH₂=CHCl', cond: 'cat',
+    in: [['c2h2', 1], ['hcl', 1]], out: [['vinyl_chloride', 1]], note: '塩化水銀(II)を触媒に、塩化水素が付加して塩化ビニルになる。三重結合が二重結合になる。' },
+  { id: 'r_vinyl_acetate_make', unit: '合成高分子', name: 'アセチレンへの酢酸の付加', eq: 'CH≡CH + CH₃COOH → CH₂=CHOCOCH₃', cond: 'cat',
+    in: [['c2h2', 1], ['ch3cooh', 1]], out: [['vinyl_acetate', 1]], note: '酢酸亜鉛を触媒に、酢酸が付加して酢酸ビニルになる。ビニロンを作る道すじの出発点。' },
+  { id: 'r_acrylonitrile_make', unit: '合成高分子', name: 'アセチレンへのシアン化水素の付加', eq: 'CH≡CH + HCN → CH₂=CHCN', cond: 'cat',
+    in: [['c2h2', 1], ['hcn', 1]], out: [['acrylonitrile', 1]], note: '触媒を使って、シアン化水素が付加してアクリロニトリルになる。アクリル繊維の原料。' },
+  { id: 'r_pe', unit: '合成高分子', name: 'エチレンの付加重合', eq: 'nCH₂=CH₂ → [–CH₂–CH₂–]ₙ', cond: 'cat', free: true,
+    in: [['c2h4', 1]], out: [['polyethylene', 1]], note: '二重結合が開いて、次々につながる（付加重合）。とれる分子はない。ポリエチレンができる。' },
+  { id: 'r_pp', unit: '合成高分子', name: 'プロペンの付加重合', eq: 'nCH₂=CHCH₃ → [–CH₂–CH(CH₃)–]ₙ', cond: 'cat', free: true,
+    in: [['propene', 1]], out: [['polypropylene', 1]], note: 'C=C の2つの炭素がくさりになり、–CH₃ は枝として1つおきにつく。ポリプロピレンができる。' },
+  { id: 'r_pvc', unit: '合成高分子', name: '塩化ビニルの付加重合', eq: 'nCH₂=CHCl → [–CH₂–CHCl–]ₙ', cond: 'cat', free: true,
+    in: [['vinyl_chloride', 1]], out: [['pvc', 1]], note: 'ポリ塩化ビニルができる。CH₂=CHX の形の単量体（ビニル化合物）は、どれも同じように付加重合する。' },
+  { id: 'r_ps', unit: '合成高分子', name: 'スチレンの付加重合', eq: 'nCH₂=CHC₆H₅ → [–CH₂–CH(C₆H₅)–]ₙ', cond: 'cat', free: true,
+    in: [['styrene', 1]], out: [['polystyrene', 1]], note: 'ポリスチレンができる。重合するのは側鎖の C=C で、ベンゼン環はそのまま残る。' },
+  { id: 'r_pvac', unit: '合成高分子', name: '酢酸ビニルの付加重合', eq: 'nCH₂=CHOCOCH₃ → [–CH₂–CH(OCOCH₃)–]ₙ', cond: 'cat', free: true,
+    in: [['vinyl_acetate', 1]], out: [['polyvinyl_acetate', 1]], note: 'ポリ酢酸ビニルができる。ビニロンを作る道すじの2段目。' },
+  { id: 'r_pan', unit: '合成高分子', name: 'アクリロニトリルの付加重合', eq: 'nCH₂=CHCN → [–CH₂–CH(CN)–]ₙ', cond: 'cat', free: true,
+    in: [['acrylonitrile', 1]], out: [['polyacrylonitrile', 1]], note: 'ポリアクリロニトリルができる。アクリル繊維の主成分。' },
+  { id: 'r_pmma', unit: '合成高分子', name: 'メタクリル酸メチルの付加重合', eq: 'nCH₂=C(CH₃)COOCH₃ → [–CH₂–C(CH₃)(COOCH₃)–]ₙ', cond: 'cat', free: true,
+    in: [['methyl_methacrylate', 1]], out: [['pmma', 1]], note: 'ポリメタクリル酸メチル（アクリル樹脂）ができる。透明で、有機ガラスとよばれる。' },
+  { id: 'r_ptfe', unit: '合成高分子', name: 'テトラフルオロエチレンの付加重合', eq: 'nCF₂=CF₂ → [–CF₂–CF₂–]ₙ', cond: 'cat', free: true,
+    in: [['tetrafluoroethylene', 1]], out: [['ptfe', 1]], note: 'フッ素樹脂（商品名テフロン）ができる。熱や薬品に強い。' },
+  { id: 'r_nylon66', unit: '合成高分子', name: 'ナイロン66の合成（縮合重合）', eq: 'nHOOC(CH₂)₄COOH + nH₂N(CH₂)₆NH₂ → [–CO(CH₂)₄CONH(CH₂)₆NH–]ₙ + 2nH₂O', cond: 'heat', free: true,
+    in: [['adipic_acid', 1], ['hexamethylenediamine', 1]], out: [['nylon66', 1], ['h2o', 2]], note: '–COOH と –NH₂ から水がとれて、アミド結合でつながる。水などの小さい分子がとれながら進む重合が、縮合重合。' },
+  { id: 'r_pet', unit: '合成高分子', name: 'PET の合成（縮合重合）', eq: 'nHOOC–C₆H₄–COOH + nHO(CH₂)₂OH → [–CO–C₆H₄–CO–O(CH₂)₂O–]ₙ + 2nH₂O', cond: 'heat', free: true,
+    in: [['terephthalic_acid', 1], ['glycol', 1]], out: [['pet', 1], ['h2o', 2]], note: '–COOH と –OH から水がとれて、エステル結合でつながる。ポリエチレンテレフタラート（ポリエステル）ができる。' },
+  { id: 'r_nylon6', unit: '合成高分子', name: 'ナイロン6の合成（開環重合）', eq: 'nC₆H₁₁NO → [–NH(CH₂)₅CO–]ₙ', cond: 'heat', free: true,
+    in: [['caprolactam', 1]], out: [['nylon6', 1]], note: 'ε-カプロラクタムに少量の水を加えて加熱すると、輪のアミド結合が切れて開き、次々につながる。とれる分子はない。' },
+  { id: 'r_pvac_saponify', unit: '合成高分子', name: 'ポリ酢酸ビニルのけん化', eq: '[–CH₂–CH(OCOCH₃)–]ₙ + nNaOH → [–CH₂–CH(OH)–]ₙ + nCH₃COONa', cond: 'heat', free: true,
+    in: [['polyvinyl_acetate', 1], ['naoh', 1]], out: [['pva', 1], ['sodium_acetate', 1]], note: 'エステルの部分を NaOH 水溶液で加水分解（けん化）して、ポリビニルアルコールにする。ビニロンを作る道すじの3段目。' },
+  { id: 'r_vinylon', unit: '合成高分子', name: 'アセタール化（ビニロンの合成）', eq: '2[–CH₂–CH(OH)–]ₙ + nHCHO → [–CH₂–CH(–O–CH₂–O–)–CH₂–CH–]ₙ + nH₂O', cond: 'mix', free: true,
+    in: [['pva', 1], ['hcho', 1]], out: [['vinylon', 1], ['h2o', 1]], note: 'となりあう –OH 2つを、ホルムアルデヒドで –O–CH₂–O– の形につなぐ（アセタール化）。–OH の30〜40%だけを反応させて、水にとけない繊維にする。' },
+  { id: 'r_phenol_resin', unit: '合成高分子', name: 'フェノール樹脂の合成（付加縮合）', eq: 'nC₆H₅OH + nHCHO → [–C₆H₃(OH)–CH₂–]ₙ + nH₂O', cond: 'heat', free: true,
+    in: [['phenol', 1], ['hcho', 1]], out: [['phenol_resin', 1], ['h2o', 1]], note: '付加と縮合をくり返して進むので、付加縮合という。立体のあみ目の形になる熱硬化性樹脂。式は、あみ目の一部だけを書いたもの。' },
+  { id: 'r_urea_resin', unit: '合成高分子', name: '尿素樹脂の合成（付加縮合）', eq: 'nCO(NH₂)₂ + nHCHO → [–NH–CO–NH–CH₂–]ₙ + nH₂O', cond: 'heat', free: true,
+    in: [['urea', 1], ['hcho', 1]], out: [['urea_resin', 1], ['h2o', 1]], note: '尿素とホルムアルデヒドの付加縮合。熱硬化性樹脂。式は、あみ目の一部だけを書いたもの。' },
+  { id: 'r_melamine_resin', unit: '合成高分子', name: 'メラミン樹脂の合成（付加縮合）', eq: 'nC₃N₃(NH₂)₃ + nHCHO → [–NH–C₃N₃(NH₂)–NH–CH₂–]ₙ + nH₂O', cond: 'heat', free: true,
+    in: [['melamine', 1], ['hcho', 1]], out: [['melamine_resin', 1], ['h2o', 1]], note: 'メラミンとホルムアルデヒドの付加縮合。熱硬化性樹脂。式は、あみ目の一部だけを書いたもの。' },
+  { id: 'r_isoprene_poly', unit: '合成高分子', name: 'イソプレンの付加重合', eq: 'nCH₂=C(CH₃)CH=CH₂ → [–CH₂–C(CH₃)=CH–CH₂–]ₙ', cond: 'cat', free: true,
+    in: [['isoprene', 1]], out: [['polyisoprene', 1]], note: '両はしの炭素でつながり、まん中に新しい C=C ができる。天然ゴムと同じ形（イソプレンゴム）。' },
+  { id: 'r_butadiene_poly', unit: '合成高分子', name: '1,3-ブタジエンの付加重合', eq: 'nCH₂=CHCH=CH₂ → [–CH₂–CH=CH–CH₂–]ₙ', cond: 'cat', free: true,
+    in: [['butadiene', 1]], out: [['polybutadiene', 1]], note: 'ブタジエンゴムができる。くさりの中に C=C が残るので、ゴムの弾性をもち、加硫もできる。' },
+  { id: 'r_chloroprene_poly', unit: '合成高分子', name: 'クロロプレンの付加重合', eq: 'nCH₂=CClCH=CH₂ → [–CH₂–CCl=CH–CH₂–]ₙ', cond: 'cat', free: true,
+    in: [['chloroprene', 1]], out: [['polychloroprene', 1]], note: 'クロロプレンゴムができる。天気や油に強い合成ゴム。' },
+  { id: 'r_sbr', unit: '合成高分子', name: 'スチレンとブタジエンの共重合', eq: 'nCH₂=CHCH=CH₂ + nCH₂=CHC₆H₅ → [–CH₂–CH=CH–CH₂–CH₂–CH(C₆H₅)–]ₙ', cond: 'cat', free: true,
+    in: [['butadiene', 1], ['styrene', 1]], out: [['sbr', 1]], note: '2種類以上の単量体をまぜて重合させるのが共重合。スチレン-ブタジエンゴム（SBR）は、タイヤに使う。式は1対1として書いたもの。' },
+  { id: 'r_nbr', unit: '合成高分子', name: 'アクリロニトリルとブタジエンの共重合', eq: 'nCH₂=CHCH=CH₂ + nCH₂=CHCN → [–CH₂–CH=CH–CH₂–CH₂–CH(CN)–]ₙ', cond: 'cat', free: true,
+    in: [['butadiene', 1], ['acrylonitrile', 1]], out: [['nbr', 1]], note: 'アクリロニトリル-ブタジエンゴム（NBR）は、油に強い合成ゴム。式は1対1として書いたもの。' },
+  // ── 糖 ──
+  { id: 'r_sucrose_hydrolysis', unit: '糖', name: 'スクロースの加水分解', eq: 'C₁₂H₂₂O₁₁ + H₂O → C₆H₁₂O₆ + C₆H₁₂O₆', cond: 'cat',
+    in: [['sucrose', 1], ['h2o', 1]], out: [['glucose', 1], ['fructose', 1]], note: '酵素インベルターゼ（スクラーゼ）または希酸で、グルコースとフルクトースになる。この混合物（転化糖）は還元性を示す。' },
+  { id: 'r_maltose_hydrolysis', unit: '糖', name: 'マルトースの加水分解', eq: 'C₁₂H₂₂O₁₁ + H₂O → 2C₆H₁₂O₆', cond: 'cat',
+    in: [['maltose', 1], ['h2o', 1]], out: [['glucose', 2]], note: '酵素マルターゼで、グルコース2分子になる。酵素は決まった相手にしかはたらかない（基質特異性）。' },
+  { id: 'r_lactose_hydrolysis', unit: '糖', name: 'ラクトースの加水分解', eq: 'C₁₂H₂₂O₁₁ + H₂O → C₆H₁₂O₆ + C₆H₁₂O₆', cond: 'cat',
+    in: [['lactose', 1], ['h2o', 1]], out: [['glucose', 1], ['galactose', 1]], note: '酵素ラクターゼで、グルコースとガラクトースになる。' },
+  { id: 'r_cellobiose_hydrolysis', unit: '糖', name: 'セロビオースの加水分解', eq: 'C₁₂H₂₂O₁₁ + H₂O → 2C₆H₁₂O₆', cond: 'cat',
+    in: [['cellobiose', 1], ['h2o', 1]], out: [['glucose', 2]], note: '酵素セロビアーゼで、グルコース2分子になる。マルターゼでは分解されない。' },
+  { id: 'r_trehalose_hydrolysis', unit: '糖', name: 'トレハロースの加水分解', eq: 'C₁₂H₂₂O₁₁ + H₂O → 2C₆H₁₂O₆', cond: 'cat',
+    in: [['trehalose', 1], ['h2o', 1]], out: [['glucose', 2]], note: '酵素トレハラーゼで、グルコース2分子になる。加水分解する前は還元性がなく、したあとは還元性を示す。' },
+  { id: 'r_starch_amylase', unit: '糖', name: 'デンプンの加水分解（アミラーゼ）', eq: '2(C₆H₁₀O₅)ₙ + nH₂O → nC₁₂H₂₂O₁₁', cond: 'cat', free: true,
+    in: [['starch', 1], ['h2o', 1]], out: [['maltose', 1]], note: '酵素アミラーゼ（だ液やすい液にふくまれる）で、デキストリンをへてマルトースになる。グルコースにするには、さらにマルターゼが要る。' },
+  { id: 'r_starch_acid', unit: '糖', name: 'デンプンの加水分解（希硫酸）', eq: '(C₆H₁₀O₅)ₙ + nH₂O → nC₆H₁₂O₆', cond: 'heat', free: true,
+    in: [['starch', 1], ['h2o', 1]], out: [['glucose', 1]], note: '希硫酸を加えて加熱すると、グルコースまで完全に加水分解される。' },
+  { id: 'r_cellulose_cellulase', unit: '糖', name: 'セルロースの加水分解（セルラーゼ）', eq: '2[C₆H₇O₂(OH)₃]ₙ + nH₂O → nC₁₂H₂₂O₁₁', cond: 'cat', free: true,
+    in: [['cellulose', 1], ['h2o', 1]], out: [['cellobiose', 1]], note: '酵素セルラーゼで、セロビオースになる。ヒトはセルラーゼをもたないので、セルロースを消化できない。' },
+  { id: 'r_cellulose_acid', unit: '糖', name: 'セルロースの加水分解（希硫酸）', eq: '[C₆H₇O₂(OH)₃]ₙ + nH₂O → nC₆H₁₂O₆', cond: 'heat', free: true,
+    in: [['cellulose', 1], ['h2o', 1]], out: [['glucose', 1]], note: '希硫酸を加えて長く加熱すると、グルコースになる。デンプンもセルロースも、もとをたどれば同じグルコース。' },
+  { id: 'r_fermentation', unit: '糖', name: 'アルコール発酵', eq: 'C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂', cond: 'cat',
+    in: [['glucose', 1]], out: [['c2h5oh', 2], ['co2', 2]], note: '酵母のもつ酵素のあつまり（チマーゼ）のはたらきで、単糖がエタノールと二酸化炭素になる。お酒やパン作りに使う。' },
+  { id: 'r_trinitrocellulose', unit: '糖', name: 'セルロースの硝酸エステル化', eq: '[C₆H₇O₂(OH)₃]ₙ + 3nHNO₃ → [C₆H₇O₂(ONO₂)₃]ₙ + 3nH₂O', cond: 'cat', free: true,
+    in: [['cellulose', 1], ['hno3', 3]], out: [['trinitrocellulose', 1], ['h2o', 3]], note: '濃硝酸と濃硫酸の混合物を作用させる（濃硫酸は触媒）。–OH が硝酸エステル –ONO₂ になる。無煙火薬の原料。' },
+  { id: 'r_triacetylcellulose', unit: '糖', name: 'セルロースのアセチル化', eq: '[C₆H₇O₂(OH)₃]ₙ + 3n(CH₃CO)₂O → [C₆H₇O₂(OCOCH₃)₃]ₙ + 3nCH₃COOH', cond: 'cat', free: true,
+    in: [['cellulose', 1], ['acetic_anhydride', 3]], out: [['triacetylcellulose', 1], ['ch3cooh', 3]], note: '無水酢酸（と少量の濃硫酸）を作用させると、3つの –OH がすべてアセチル化される。アセテート繊維のもと。' },
+  // ── アミノ酸とタンパク質 ──
+  { id: 'r_glycine_hcl', unit: 'アミノ酸とタンパク質', name: 'グリシンと塩酸', eq: 'H₂NCH₂COOH + HCl → HOOCCH₂NH₃Cl', cond: 'mix',
+    in: [['glycine', 1], ['hcl', 1]], out: [['glycine_hydrochloride', 1]], note: 'アミノ基 –NH₂ が塩基としてはたらく。酸性の水溶液中では、アミノ酸は陽イオン H₃N⁺–CH₂–COOH になる。' },
+  { id: 'r_glycine_naoh', unit: 'アミノ酸とタンパク質', name: 'グリシンと水酸化ナトリウム', eq: 'H₂NCH₂COOH + NaOH → H₂NCH₂COONa + H₂O', cond: 'mix',
+    in: [['glycine', 1], ['naoh', 1]], out: [['sodium_glycinate', 1], ['h2o', 1]], note: 'カルボキシ基 –COOH が酸としてはたらく。塩基性の水溶液中では、アミノ酸は陰イオン H₂N–CH₂–COO⁻ になる。' },
+  { id: 'r_peptide_glygly', unit: 'アミノ酸とタンパク質', name: 'ペプチド結合の生成（グリシン2分子）', eq: '2H₂NCH₂COOH → H₂NCH₂CONHCH₂COOH + H₂O', cond: 'heat',
+    in: [['glycine', 2]], out: [['glycylglycine', 1], ['h2o', 1]], note: '一方の –COOH と、もう一方の –NH₂ から水がとれてつながる（縮合）。この –CO–NH– がペプチド結合。' },
+  { id: 'r_peptide_glyala', unit: 'アミノ酸とタンパク質', name: 'ペプチド結合の生成（グリシンとアラニン）', eq: 'H₂NCH₂COOH + CH₃CH(NH₂)COOH → H₂NCH₂CONHCH(CH₃)COOH + H₂O', cond: 'heat',
+    in: [['glycine', 1], ['alanine', 1]], out: [['glycylalanine', 1], ['h2o', 1]], note: 'どちらの –COOH を使うかで、2種類のジペプチドができる。ここでは、グリシンの –COOH を使ったほうを書いている。' },
+  { id: 'r_sulfur_detect', unit: 'アミノ酸とタンパク質', name: '硫黄の検出（硫化鉛(II)の沈殿）', eq: 'Pb²⁺ + S²⁻ → PbS', cond: 'mix',
+    note: '硫黄をふくむアミノ酸やタンパク質に NaOH を加えて加熱すると S²⁻ ができ、酢酸鉛(II)水溶液を加えると PbS の黒色沈殿ができる。' },
+];
+
+import { STAGES_A } from './w12s.js';
+import { STAGES_B } from './w12t.js';
+import { QUIZ_A } from './w12q.js';
+import { QUIZ_B } from './w12u.js';
+
+export const STAGES = [...STAGES_A, ...STAGES_B];
+export const QUIZ = { ...QUIZ_A, ...QUIZ_B };

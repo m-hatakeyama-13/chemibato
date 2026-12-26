@@ -1,0 +1,103 @@
+/* 全画面の戦い：区切りのない1つの空間。奥に敵、手前に自分の原子。体力などは、すみに小さく */
+.screen.field { position: fixed; inset: 0; height: 100dvh; min-height: 0; max-width: none; width: 100%; margin: 0; padding: 0; overflow: hidden; background: #03040f; animation: none; touch-action: none; }
+.sky { position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+  background: radial-gradient(130% 62% at 50% 27%, color-mix(in srgb, var(--w) 38%, #0a0f3a) 0%, #080b2a 52%, #03040f 100%); }
+.sky::before { content: ''; position: absolute; inset: 0; opacity: 0.75;
+  background-image: radial-gradient(1.4px 1.4px at 12% 9%, #fff, transparent), radial-gradient(1px 1px at 31% 22%, #fff, transparent), radial-gradient(1.6px 1.6px at 67% 6%, #fff, transparent), radial-gradient(1px 1px at 84% 17%, #fff, transparent), radial-gradient(1.2px 1.2px at 48% 13%, #fff, transparent), radial-gradient(1px 1px at 6% 26%, #fff, transparent), radial-gradient(1.3px 1.3px at 92% 4%, #fff, transparent), radial-gradient(1px 1px at 22% 3%, #fff, transparent), radial-gradient(1px 1px at 58% 24%, #fff, transparent), radial-gradient(1.2px 1.2px at 75% 28%, #fff, transparent);
+  animation: twinkle 4s ease-in-out infinite alternate; }
+@keyframes twinkle { to { opacity: 0.35; } }
+.sky-glow { position: absolute; left: 50%; top: 31%; width: 170vmax; height: 20vmax; transform: translate(-50%, -50%); background: radial-gradient(closest-side, color-mix(in srgb, var(--w) 75%, #fff), transparent); opacity: 0.38; filter: blur(10px); }
+.sky-floor { position: absolute; left: -75%; right: -75%; top: 31%; height: 130%; transform-origin: 50% 0; transform: perspective(360px) rotateX(66deg);
+  background-image: linear-gradient(color-mix(in srgb, var(--w) 70%, transparent) 1.5px, transparent 1.5px), linear-gradient(90deg, color-mix(in srgb, var(--w) 70%, transparent) 1.5px, transparent 1.5px);
+  background-size: 72px 72px; opacity: 0.42; animation: floor 5s linear infinite;
+  -webkit-mask-image: linear-gradient(transparent 2%, #000 30%, #000 60%, transparent 96%); mask-image: linear-gradient(transparent 2%, #000 30%, #000 60%, transparent 96%); }
+@keyframes floor { to { background-position: 0 72px, 0 0; } }
+.bench.full { position: absolute; inset: 0; z-index: 1; border-radius: 0; background: none; box-shadow: none; min-height: 0; }
+.bench.full::after { display: none; }
+
+/* 敵：光とけむりの中にうかぶ */
+.field-top { position: absolute; left: 0; right: 0; top: calc(var(--safe-top) + 5vh); z-index: 3; display: flex; flex-direction: column; align-items: center; pointer-events: none; }
+.foe { pointer-events: auto; background: none; border: 0; color: inherit; font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 0 24px; -webkit-tap-highlight-color: transparent; }
+.foe-art { position: relative; width: clamp(104px, 19vh, 180px); aspect-ratio: 1; display: grid; place-items: center; }
+.foe-aura { position: absolute; inset: 4%; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--w) 85%, #fff) 0%, color-mix(in srgb, var(--w) 55%, transparent) 42%, transparent 74%); filter: blur(9px); opacity: 0.7; animation: aura 2.6s ease-in-out infinite; }
+@keyframes aura { 50% { transform: scale(1.14); opacity: 0.95; } }
+.foe-smoke { position: absolute; inset: -16%; border-radius: 50%; filter: blur(13px); opacity: 0.6; animation: spin 10s linear infinite;
+  background: conic-gradient(transparent, color-mix(in srgb, var(--w) 60%, transparent) 12%, transparent 28%, color-mix(in srgb, var(--w) 45%, #fff0) 50%, transparent 64%, color-mix(in srgb, var(--w) 60%, transparent) 82%, transparent);
+  -webkit-mask-image: radial-gradient(closest-side, transparent 34%, #000 58%, transparent 98%); mask-image: radial-gradient(closest-side, transparent 34%, #000 58%, transparent 98%); }
+.boss .foe-aura { background: radial-gradient(closest-side, #fff3c4 0%, color-mix(in srgb, var(--gold) 60%, transparent) 42%, transparent 74%); }
+.foe-face { position: relative; font-size: clamp(60px, 11.5vh, 112px); line-height: 1; animation: float 3s ease-in-out infinite; filter: drop-shadow(0 0 16px color-mix(in srgb, var(--w) 70%, transparent)); }
+@keyframes float { 50% { transform: translateY(-9px) rotate(-2deg); } }
+.foe.shake .foe-face { animation: foehit 0.36s; }
+@keyframes foehit { 0% { filter: brightness(7) saturate(0); transform: scale(0.78, 1.16); } 40% { transform: translateX(-10px) scale(1.1, 0.92); } 70% { transform: translateX(7px); } }
+.foe.healed .foe-aura { animation: healed 0.7s; }
+.me.healed .hp { animation: healed 0.7s; }
+@keyframes healed { 30% { filter: blur(4px) hue-rotate(80deg) brightness(2.2); box-shadow: 0 0 22px #4be38a; } }
+.foe-name { display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 800; letter-spacing: 0.16em; color: rgba(255, 255, 255, 0.86); text-shadow: 0 1px 4px #000; }
+.foe-name .ic { width: 14px; height: 14px; color: var(--gold); }
+.hp { position: relative; display: block; height: 6px; border-radius: 99px; background: rgba(255, 255, 255, 0.18); overflow: hidden; }
+.hp i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 99px; }
+.hp-ghost { background: #fff; opacity: 0.85; transition: width 0.6s ease-in 0.3s; }
+.hp-fill { transition: width 0.28s ease-out; }
+.foe-hp { width: 148px; } .foe-hp .hp-fill { background: linear-gradient(90deg, #ff4d6d, #ffb04a); }
+.me-hp { width: 124px; } .me-hp .hp-fill { background: linear-gradient(90deg, #2fd07c, #9cf26c); }
+.me-hp.low .hp-fill { background: linear-gradient(90deg, #ff4d6d, #ffb04a); animation: lowhp 0.8s infinite; }
+.marks { font-size: 11px; font-weight: 700; color: rgba(255, 255, 255, 0.8); min-height: 14px; text-shadow: 0 1px 3px #000; }
+
+/* 敵の脇のメモ：最後に投げたものと、その理由。次に投げるまで残る。せまい画面では、敵を少し左へよせて場所を作る */
+.foe-memo { position: absolute; top: 6px; left: calc(50% + 112px); width: min(280px, calc(50% - 126px)); padding: 9px 12px 10px; border-radius: 14px; border-left: 3px solid rgba(255, 255, 255, 0.45); background: rgba(8, 11, 40, 0.66); text-align: left; font-size: 14px; line-height: 1.5; animation: memoin 0.3s ease-out; }
+.foe-memo[hidden] { display: none; }
+.foe-memo b { display: block; font-size: 13px; font-weight: 900; color: #fff; } .foe-memo span { display: block; font-size: 12px; font-weight: 800; color: rgba(255, 255, 255, 0.75); }
+.foe-memo p { margin: 4px 0 0; font-weight: 700; color: #ffe9a8; }
+.foe-memo.good { border-color: #4be38a; } .foe-memo.good span { color: #9cf7b7; } .foe-memo.bad { border-color: #ff5d78; } .foe-memo.bad span { color: #ffb3bd; }
+@keyframes memoin { from { opacity: 0; transform: translateX(10px); } }
+@media (min-width: 760px) { .foe-memo { width: min(330px, calc(50% - 126px)); font-size: 16px; padding: 12px 15px 13px; } .foe-memo b { font-size: 15px; } .foe-memo span { font-size: 14px; } }
+@media (max-width: 700px) { .field:not(.lab-field) .foe { transform: translateX(-22vw); } .foe-memo { left: auto; right: 8px; width: calc(50vw - 4px); font-size: 12.5px; padding: 8px 10px; } }
+
+/* 反応の動きのあいだ：手札とボタンを消して、反応だけを大きく見せる */
+.field .dock { transition: opacity 0.3s; } .field.reacting .dock { opacity: 0; pointer-events: none; } .field.reacting .dock * { pointer-events: none; }
+.field.reacting .ghost { visibility: hidden; }
+
+/* 勝ったとき：WIN の文字だけ。画面のどこを押しても次へ */
+.win-pause { position: absolute; inset: 0; z-index: 10; border: 0; background: none; color: #fff; font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding-top: 16vh; -webkit-tap-highlight-color: transparent; }
+.win-pause b { font-size: clamp(76px, 20vw, 150px); font-weight: 900; line-height: 1; letter-spacing: 0.06em; background: linear-gradient(180deg, #fff6c9, var(--gold) 55%, #ff9a2e); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 6px 18px rgba(255, 190, 60, 0.45)); animation: banner 0.55s var(--pop); }
+.win-pause small { font-size: 14px; font-weight: 800; color: rgba(255, 255, 255, 0.8); animation: winhint 1.6s 0.7s ease-in-out infinite both; }
+@keyframes winhint { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+
+/* 知らせ：箱なしの文字だけ */
+.caption { margin-top: 2px; max-width: min(94vw, 540px); min-height: 44px; padding: 0 14px; text-align: center; font-size: 14px; font-weight: 800; line-height: 1.45; text-shadow: 0 1px 3px #000, 0 0 10px #000, 0 0 18px #000; }
+.cap-why { color: var(--gold); font-size: 12.5px; font-weight: 700; }
+.caption.good .cap-main { color: #9cf7b7; } .caption.bad .cap-main { color: #ffb3bd; } .caption.weak .cap-main { color: #cfd2ea; }
+.caption.guide .cap-main { color: #bdf3ff; font-size: 15px; animation: nudge 1.3s ease-in-out infinite; }
+@keyframes nudge { 50% { transform: translateY(-3px); } }
+.caption.fade { animation: capfade 10s forwards; }
+@keyframes capfade { 0% { opacity: 0; transform: translateY(8px); } 3% { opacity: 1; transform: none; } 70% { opacity: 1; } 100% { opacity: 0.45; } }
+
+/* すみの小さな印と、手札 */
+.field-back { position: absolute; left: 6px; top: calc(var(--safe-top) + 6px); z-index: 4; width: 44px; height: 44px; border: 0; background: none; color: rgba(255, 255, 255, 0.6); display: grid; place-items: center; cursor: pointer; }
+.field-back .ic { width: 22px; height: 22px; }
+.dock { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; display: flex; flex-direction: column; gap: 8px; pointer-events: none; padding: 0 max(10px, calc(50% - 290px)) calc(10px + var(--safe-bottom)); }
+.dock-top { display: flex; align-items: center; justify-content: space-between; padding: 0 6px; }
+.me { display: flex; align-items: center; gap: 7px; }
+.me-heart { line-height: 0; color: #ff5d73; } .me-heart .ic { width: 16px; height: 16px; }
+.pass { pointer-events: auto; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.06); color: #fff; display: grid; place-items: center; cursor: pointer; transition: transform 0.08s; }
+.pass:active { transform: scale(0.9); } .pass:disabled { opacity: 0.25; } .pass .ic { width: 20px; height: 20px; }
+.field .tray { pointer-events: none; display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-end; gap: 6px 8px; min-height: 146px; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+.field .tray .atom-btn { pointer-events: auto; width: 56px; }
+.field .tray .atom-ball { width: 52px; font-size: 19px; box-shadow: 0 0 16px color-mix(in srgb, var(--w) 40%, transparent), 0 6px 10px rgba(0, 0, 0, 0.45); }
+.field .tray .atom-hands { font-size: 12px; line-height: 11px; }
+.field .tray .tile-btn { width: 76px; } .field .tray .tile-chip { height: 46px; font-size: 13px; }
+.field .reactbar { pointer-events: none; display: flex; justify-content: center; gap: 6px; margin: 0; }
+.field .react { pointer-events: auto; width: 46px; min-height: 46px; padding: 0; border-radius: 50%; font-size: 9px; color: #e7f9ff; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: none; }
+.field .react:active { transform: scale(0.9); box-shadow: none; }
+.field .react span { font-size: 16px; }
+.field.busy .tray, .field.busy .reactbar { opacity: 0.45; pointer-events: none; }
+.field.busy .tray .atom-btn, .field.busy .react { pointer-events: none; }
+.field .burst { z-index: 5; }
+
+/* はじまりの名前 */
+.stage-title { position: absolute; inset: 0; z-index: 9; display: grid; place-content: center; gap: 6px; text-align: center; pointer-events: none; animation: title 1.9s forwards; }
+.stage-title small { font-size: 14px; font-weight: 900; letter-spacing: 0.42em; color: var(--w); text-shadow: 0 0 14px var(--w); }
+.stage-title b { font-size: 36px; font-weight: 900; text-shadow: 0 4px 0 rgba(0, 0, 0, 0.4), 0 0 30px color-mix(in srgb, var(--w) 80%, transparent); }
+@keyframes title { 0% { opacity: 0; transform: scale(1.35); } 14% { opacity: 1; transform: none; } 72% { opacity: 1; } 100% { opacity: 0; transform: scale(0.94); } }
+@media (max-height: 700px) { .field .tray { min-height: 0; } .foe-art { width: 88px; } .foe-face { font-size: 54px; } .caption { font-size: 13px; min-height: 38px; } .dock { gap: 5px; } .field .react { width: 42px; min-height: 42px; } .field .tray .atom-ball { width: 46px; font-size: 17px; } .field .tray .atom-btn { width: 50px; } .field-top { top: calc(var(--safe-top) + 3vh); } }
+@media (prefers-reduced-motion: reduce) { .sky-floor, .foe-smoke { animation: none; } }

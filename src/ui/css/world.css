@@ -1,0 +1,46 @@
+/* WORLD：画面いっぱいの宇宙。文字とボタンは、区切りなしで上と下に小さく置く */
+.screen.world-screen { position: fixed; inset: 0; height: 100dvh; min-height: 0; max-width: none; width: 100%; margin: 0; padding: 0; overflow: hidden; animation: none;
+  background: radial-gradient(120% 70% at 50% 40%, color-mix(in srgb, var(--w) 20%, #0a0f3a), #05071c 60%, #020309); transition: background 0.6s; }
+.worldmap { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+.w-head { position: absolute; left: 0; right: 0; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: flex-start; padding: calc(var(--safe-top) + 14px) 18px 0; pointer-events: none; }
+.w-title { display: flex; flex-direction: column; gap: 2px; text-shadow: 0 2px 10px #000; }
+.w-title b { font-size: 34px; font-weight: 900; letter-spacing: 0.3em; line-height: 1; background: linear-gradient(180deg, #fff, color-mix(in srgb, var(--w) 70%, #fff)); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 16px color-mix(in srgb, var(--w) 70%, transparent)); }
+.w-title span { font-size: 13px; font-weight: 800; letter-spacing: 0.12em; color: var(--w); }
+.w-stars { display: inline-flex; align-items: center; gap: 4px; font-weight: 900; font-size: 15px; text-shadow: 0 1px 6px #000; }
+.w-stars .ic { width: 16px; height: 16px; color: var(--gold); } .w-stars small { color: var(--dim); font-size: 11px; }
+.w-modes { position: absolute; left: 18px; top: calc(var(--safe-top) + 84px); z-index: 2; display: flex; gap: 14px; align-items: center; }
+.w-modes button { background: none; border: 0; padding: 8px 0; font: inherit; font-size: 13px; font-weight: 800; letter-spacing: 0.08em; color: rgba(255, 255, 255, 0.45); cursor: pointer; border-bottom: 2px solid transparent; }
+.w-modes button.on { color: #fff; border-bottom-color: var(--w); }
+.w-modes .w-jump { color: var(--gold); margin-left: 6px; }
+.w-tip { position: absolute; left: 0; right: 0; bottom: calc(var(--safe-bottom) + 158px); z-index: 2; text-align: center; font-size: 11px; color: rgba(255, 255, 255, 0.42); letter-spacing: 0.08em; pointer-events: none; }
+.w-card { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(var(--safe-bottom) + 82px); z-index: 2; width: min(100% - 28px, 520px); display: flex; align-items: center; gap: 12px; padding: 0 4px; }
+.w-face { font-size: 40px; line-height: 1; filter: drop-shadow(0 0 12px color-mix(in srgb, var(--w) 80%, transparent)); }
+.w-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; text-shadow: 0 1px 8px #000, 0 0 16px #000; }
+.w-text b { font-size: 18px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.w-sub { font-size: 12px; font-weight: 700; color: var(--dim); min-height: 18px; display: flex; align-items: center; }
+.w-sub .ic { width: 17px; height: 17px; }
+.w-card.next .w-sub { color: var(--gold); }
+.w-play { width: auto; flex: none; min-height: 52px; padding: 0 22px; font-size: 17px; border-radius: 99px; }
+.w-play:disabled { opacity: 0.35; }
+/* 下の入口：帯をなくして、印だけをうかべる */
+.tabbar { background: none; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; }
+.screen.tabbed::after { content: ''; position: fixed; left: 0; right: 0; bottom: 0; height: calc(96px + var(--safe-bottom)); z-index: 29; pointer-events: none; background: linear-gradient(transparent, var(--bg) 62%); }
+.tab { text-shadow: 0 1px 6px #000; min-height: 52px; }
+
+/* 右の路線図：箱なし。細い線の上に、面の番号と名前を小さく（主役は、まん中の宇宙） */
+.w-route { position: absolute; right: 0; top: calc(var(--safe-top) + 120px); bottom: calc(var(--safe-bottom) + 176px); z-index: 2; width: 118px; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; align-items: stretch; padding: 30px 12px 30px 0; touch-action: pan-y;
+  -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent); }
+.w-route::-webkit-scrollbar { display: none; }
+.w-route-world { align-self: flex-end; margin: 10px 14px 2px 0; font-size: 8.5px; font-weight: 900; letter-spacing: 0.14em; color: var(--c); opacity: 0.75; }
+.w-stop { position: relative; flex: none; display: flex; align-items: center; justify-content: flex-end; gap: 5px; min-height: 26px; padding: 0 14px 0 0; border: 0; background: none; color: rgba(255, 255, 255, 0.5); font: inherit; cursor: pointer; text-shadow: 0 1px 4px #000; -webkit-tap-highlight-color: transparent; }
+.w-stop span { font-size: 9.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 62px; opacity: 0.75; }
+.w-stop b { white-space: nowrap; font-size: 10.5px; font-weight: 800; letter-spacing: 0.04em; }
+.w-stop::before { content: ''; position: absolute; right: 3px; top: 0; bottom: 0; width: 1.5px; background: rgba(255, 255, 255, 0.2); }
+.w-stop i { position: absolute; right: 0; top: 50%; width: 7.5px; height: 7.5px; margin-top: -3.75px; border-radius: 50%; background: #1a2050; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.4); }
+.w-stop.done i { background: var(--c); box-shadow: none; }
+.w-stop.next i { background: var(--gold); box-shadow: 0 0 8px var(--gold); }
+.w-stop.shut { color: rgba(255, 255, 255, 0.26); }
+.w-stop.on { color: #fff; } .w-stop.on span { opacity: 1; }
+.w-stop.on i { transform: scale(1.5); background: #fff; box-shadow: 0 0 10px var(--c), 0 0 0 2px var(--c); }
+.w-modes .w-jump { margin-left: 0; }
+.w-play { min-width: 76px; padding: 0 20px; font-size: 22px; font-weight: 900; letter-spacing: 0.12em; }

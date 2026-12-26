@@ -1,0 +1,81 @@
+/* 戦いの画面と実験室：上に敵（見る所）、まん中に作業台、下に手札とボタン（親指の届く所） */
+.screen.battle { position: relative; height: 100dvh; min-height: 0; overflow: hidden; gap: 8px; padding: calc(8px + var(--safe-top)) 12px calc(10px + var(--safe-bottom)); }
+.turn { font-size: 12px; font-weight: 800; color: var(--dim); background: rgba(0, 0, 0, 0.3); padding: 6px 12px; border-radius: 99px; }
+.turn b { color: #fff; font-size: 15px; }
+
+/* 敵 */
+.enemy { position: relative; display: flex; gap: 12px; align-items: center; border-radius: 24px; padding: 10px 14px 10px 10px;
+  background: radial-gradient(200px 150px at 50px 40%, color-mix(in srgb, var(--w) 42%, transparent), transparent 72%), linear-gradient(160deg, var(--s2), var(--s1));
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18); }
+.enemy.boss { box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35), inset 0 0 0 2px color-mix(in srgb, var(--gold) 70%, transparent); }
+@keyframes hit { 0% { filter: brightness(6) saturate(0); transform: scale(0.82, 1.12); } 40% { transform: translateX(-8px) scale(1.08, 0.94); } 70% { transform: translateX(6px); } }
+.intent { flex: none; display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px 4px 5px; border-radius: 99px; font-size: 12.5px; font-weight: 800; background: rgba(0, 0, 0, 0.35); white-space: nowrap; }
+.intent small { background: var(--gold); color: #3a2300; font-size: 10.5px; font-weight: 900; padding: 1px 6px; border-radius: 99px; }
+.intent b { font-size: 15px; }
+.intent.atk { color: #ffb3bd; } .intent.warn { color: var(--gold); animation: beat 0.9s infinite; }
+.bar { position: relative; height: 20px; border-radius: 99px; background: rgba(0, 0, 0, 0.5); overflow: hidden; box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.5); }
+.bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 99px; }
+@keyframes lowhp { 50% { opacity: 0.6; } }
+.bar span { position: absolute; inset: 0; display: grid; place-items: center; font-size: 13px; font-weight: 900; text-shadow: 0 1px 2px #000, 0 0 4px #000; }
+.bar span small { display: contents; font-size: 11px; opacity: 0.85; }
+.chip.chain { opacity: 0.6; }
+.chip.chain.now { opacity: 1; background: var(--gold); color: #3a2300; }
+.chip.chain.done { opacity: 0.45; text-decoration: line-through; }
+
+/* 知らせ */
+.msg { min-height: 46px; display: flex; flex-direction: column; justify-content: center; padding: 6px 12px; border-radius: 14px; font-size: 13.5px; line-height: 1.4; background: rgba(0, 0, 0, 0.3); box-shadow: inset 3px 0 0 var(--mute); }
+.msg small { font-size: 12px; color: var(--dim); }
+.msg.good { background: color-mix(in srgb, var(--good) 18%, rgba(0, 0, 0, 0.3)); box-shadow: inset 3px 0 0 var(--good); }
+.msg.bad { background: color-mix(in srgb, var(--bad) 18%, rgba(0, 0, 0, 0.3)); box-shadow: inset 3px 0 0 var(--bad); }
+.msg.weak { background: color-mix(in srgb, var(--weak) 16%, rgba(0, 0, 0, 0.3)); box-shadow: inset 3px 0 0 var(--weak); }
+.msg.guide { background: color-mix(in srgb, var(--accent) 20%, rgba(0, 0, 0, 0.3)); box-shadow: inset 0 0 0 2px var(--accent); animation: pulse-blue 1.4s infinite; font-size: 14.5px; }
+@keyframes pulse-blue { 50% { box-shadow: inset 0 0 0 2px var(--accent), 0 0 18px color-mix(in srgb, var(--accent) 60%, transparent); } }
+
+/* 作業台 */
+.bench { flex: 1; min-height: 110px; position: relative; border-radius: 24px; overflow: hidden; touch-action: none;
+  background: radial-gradient(ellipse 80% 60% at 50% 38%, color-mix(in srgb, var(--w) 16%, #1b2260), #0a0d2b 78%);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.08), inset 0 0 50px rgba(0, 0, 0, 0.6); }
+.bench::after { content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background: radial-gradient(ellipse 80% 26% at 50% 100%, color-mix(in srgb, var(--w) 26%, transparent), transparent 70%); }
+.bench-canvas { width: 100%; height: 100%; display: block; touch-action: none; }
+.bench-empty { position: absolute; inset: 0; display: grid; place-items: center; color: var(--dim); font-size: 14px; font-weight: 700; pointer-events: none; text-align: center; padding: 12px; }
+.bench-empty[hidden] { display: none; }
+
+/* 反応の条件・発動 */
+.reactbar { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-bottom: 3px; }
+.react { border: 0; cursor: pointer; min-height: 48px; padding: 4px 0; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 11px; font-weight: 800; color: #d9f8ff; background: linear-gradient(180deg, #2b4a8f, #213a78); box-shadow: 0 3px 0 #122250; transition: transform 0.07s, box-shadow 0.07s; }
+.react:active { transform: translateY(3px); box-shadow: 0 0 0 #122250; }
+.react span { font-size: 18px; line-height: 1.1; }
+@keyframes arrive { from { transform: scale(0.85); opacity: 0; } }
+.btn.fire.fusion { justify-content: center; }
+
+/* 自分・手札・下のボタン */
+.player { display: flex; align-items: center; gap: 8px; position: relative; }
+.player .bar { flex: 1; }
+.player .chips { flex: none; flex-wrap: nowrap; }
+.player .chips:empty { display: none; }
+.tray { display: grid; grid-template-columns: repeat(9, 1fr); gap: 2px; border-radius: 22px; padding: 8px 6px 6px; min-height: 70px; align-content: start; flex: none; background: linear-gradient(180deg, var(--s2), var(--s1)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 -6px 20px rgba(0, 0, 0, 0.25); }
+.atom-btn { background: none; border: 0; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; min-width: 0; }
+.deal .atom-btn { animation: drop 0.3s var(--pop) backwards; }
+.deal .atom-btn:nth-child(2n) { animation-delay: 0.04s; } .deal .atom-btn:nth-child(3n) { animation-delay: 0.08s; }
+@keyframes drop { from { transform: translateY(-14px) scale(0.6); opacity: 0; } }
+.atom-ball { position: relative; width: min(100%, 40px); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; font-weight: 900; font-size: 15px; box-shadow: 0 4px 0 rgba(0, 0, 0, 0.4), 0 6px 10px rgba(0, 0, 0, 0.35); transition: transform 0.07s, box-shadow 0.07s; }
+.atom-btn:active .atom-ball, .atom-btn:active .tile-chip { transform: translateY(4px) scale(0.94); box-shadow: 0 0 0 rgba(0, 0, 0, 0.4); }
+.atom-name { font-size: 10px; font-weight: 700; color: var(--dim); white-space: nowrap; overflow: hidden; max-width: 100%; line-height: 1.3; }
+.atom-hands { position: absolute; left: 50%; bottom: -5px; transform: translateX(-50%); background: #0b0f2e; color: var(--gold); font-size: 10px; line-height: 10px; letter-spacing: -0.5px; padding: 0 4px 1px; border-radius: 99px; }
+.tray.shelf { grid-template-columns: repeat(7, 1fr); row-gap: 8px; max-height: 190px; overflow-y: auto; }
+.tile-btn { min-width: 0; }
+.tile-chip { display: grid; place-items: center; width: calc(100% - 4px); height: 42px; padding: 0 2px; border-radius: 12px; background: #cfe8ff; color: #10182e; font-weight: 900; font-size: 12px; line-height: 1.05; word-break: break-all; text-align: center; box-shadow: inset 0 9px 8px rgba(255, 255, 255, 0.32), inset 0 -8px 10px rgba(0, 0, 0, 0.2), 0 4px 0 rgba(0, 0, 0, 0.4); transition: transform 0.07s, box-shadow 0.07s; }
+.tile-chip.part { background: #ffe9a8; color: #3b2c00; }
+.tile-btn .atom-name { font-size: 10px; line-height: 1.15; white-space: normal; max-height: 23px; text-align: center; }
+.tray:has(.tile-btn) { grid-template-columns: repeat(5, 1fr); row-gap: 8px; }
+.busy .tray, .busy .reactbar { pointer-events: none; opacity: 0.55; }
+/* 背の高い画面では、手札を2段にして大きくする */
+@media (min-height: 780px) {
+.tray:not(.shelf) { grid-template-columns: repeat(5, 1fr); row-gap: 8px; padding: 12px 8px 8px; min-height: 178px; align-content: start; }
+.tray:not(.shelf) .atom-ball { width: 54px; font-size: 20px; }
+.tray:not(.shelf) .atom-name { font-size: 11px; }
+.tray:not(.shelf) .atom-hands { font-size: 12px; line-height: 11px; }
+.tile-chip { height: 48px; font-size: 13px; }
+}
+@media (max-height: 700px) { .enemy-art { width: 64px; height: 64px; } .enemy-face { font-size: 40px; } .msg { min-height: 40px; } .enemy { padding: 8px 12px 8px 8px; } }
+@media (min-width: 560px) { .tray.shelf .atom-ball, .tray .atom-ball { width: 56px; font-size: 20px; } }

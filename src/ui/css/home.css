@@ -1,0 +1,46 @@
+/* ホーム・まなぶ・設定 */
+.screen.still { animation: none; }
+
+/* つづきから */
+.hero { position: relative; overflow: hidden; border-radius: 28px; padding: 16px 16px 16px; display: grid; grid-template-columns: 104px 1fr; gap: 4px 12px; align-items: center;
+  background: radial-gradient(260px 200px at 12% 30%, color-mix(in srgb, var(--w) 55%, transparent), transparent 70%), linear-gradient(150deg, color-mix(in srgb, var(--w) 34%, var(--s2)), var(--s1) 70%);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 0 0 1.5px color-mix(in srgb, var(--w) 40%, transparent); }
+@keyframes bob { 50% { transform: translateY(-6px) rotate(-3deg); } }
+.hero-text { display: flex; flex-direction: column; min-width: 0; }
+.hero-text small { font-size: 12px; font-weight: 800; color: color-mix(in srgb, var(--w) 60%, #fff); letter-spacing: 0.06em; }
+.hero-text b { font-size: 22px; font-weight: 900; line-height: 1.3; }
+.hero-text span { font-size: 13px; color: var(--dim); }
+@keyframes glow { 50% { box-shadow: 0 4px 0 var(--d), 0 0 26px 2px rgba(255, 204, 61, 0.55); } }
+.hero.all-clear { grid-template-columns: 1fr; text-align: center; padding: 22px 16px; }
+
+.mode-note { font-size: 13px; color: var(--dim); text-align: center; }
+
+/* 世界と、面の道 */
+.world { border-radius: 24px; background: var(--s1); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1); overflow: hidden; transition: background 0.3s; }
+.world.open { background: linear-gradient(180deg, color-mix(in srgb, var(--w) 22%, var(--s1)), var(--s1) 150px); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--w) 45%, transparent), 0 10px 26px rgba(0, 0, 0, 0.3); }
+@keyframes unfold { from { opacity: 0; transform: translateY(-8px); } }
+.path { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.path::before { content: ''; position: absolute; left: 12.5%; right: 12.5%; top: 34px; height: 6px; border-radius: 99px; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.22) 0 8px, transparent 8px 16px); }
+.node { position: relative; border: 0; background: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 0; min-width: 0; }
+.node:nth-child(even) { margin-top: 12px; }
+@keyframes beat { 50% { transform: scale(1.07); } }
+@keyframes hop { 50% { transform: translate(-50%, -4px); } }
+
+/* まなぶ・設定 */
+.menu-list { display: flex; flex-direction: column; gap: 12px; }
+.menu-item { border: 0; cursor: pointer; width: 100%; display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 12px 14px; border-radius: 22px; text-align: left; background: var(--s1); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1); }
+.menu-item:active { transform: scale(0.98); }
+.menu-ic { flex: none; width: 50px; height: 50px; border-radius: 16px; display: grid; place-items: center; background: color-mix(in srgb, var(--w) 24%, transparent); color: var(--w); }
+.menu-ic .ic { width: 26px; height: 26px; }
+.menu-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.menu-text b { font-size: 16px; font-weight: 900; }
+.menu-text span { font-size: 12.5px; color: var(--dim); line-height: 1.4; }
+.menu-item > .ic-wrap:last-child .ic { color: var(--mute); }
+.menu-item.main { background: linear-gradient(150deg, color-mix(in srgb, var(--w) 30%, var(--s2)), var(--s1)); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--w) 50%, transparent); }
+.switch { flex: none; width: 54px; height: 32px; border-radius: 99px; background: rgba(0, 0, 0, 0.4); position: relative; transition: background 0.2s; }
+.switch::after { content: ''; position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: transform 0.2s var(--pop); }
+.switch.on { background: var(--good); }
+.switch.on::after { transform: translateX(22px); }
+.score-big { font-size: 40px; font-weight: 900; line-height: 1.1; }
+.score-big small { font-size: 16px; color: var(--dim); }
+.foot-note { font-size: 12px; color: var(--mute); text-align: center; margin-top: 8px; }

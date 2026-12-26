@@ -1,0 +1,120 @@
+/* 全体の色・文字・ボタン・下から出る板・下のタブ */
+:root {
+  --bg: #090c24; --bg2: #131a4c; --s1: #171d4a; --s2: #212968; --s3: #2e3789; --line: rgba(255, 255, 255, 0.1);
+  --text: #f5f7ff; --dim: #aab2e2; --mute: #6c75ab;
+  --accent: #3fe0ff; --accent-d: #0d86ab; --gold: #ffcc3d; --gold-d: #c47f00; --good: #4be38a; --good-d: #1a9150; --bad: #ff5d73; --bad-d: #b02741; --weak: #b9a2ff;
+  --w: var(--accent); /* 今いる世界の色（部品ごとに上書きする） */
+  --r-s: 10px; --r-m: 16px; --r-l: 24px;
+  --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: var(--bg); color: var(--text);
+  font-family: ui-rounded, "Hiragino Maru Gothic ProN", "BIZ UDPGothic", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+  font-size: 15px; line-height: 1.55; overscroll-behavior: none; user-select: none; -webkit-user-select: none; touch-action: manipulation;
+}
+/* 背景：上からの色の光と、ゆっくり流れる星 */
+body::before { content: ''; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background: radial-gradient(900px 520px at 50% -160px, color-mix(in srgb, var(--w) 34%, transparent), transparent 70%), linear-gradient(180deg, var(--bg2), var(--bg) 55%); }
+body::after { content: ''; position: fixed; inset: -50%; z-index: -1; pointer-events: none; opacity: 0.7;
+  background-image: radial-gradient(1.3px 1.3px at 20px 30px, #fff9, transparent), radial-gradient(1px 1px at 120px 80px, #9df8, transparent), radial-gradient(1.8px 1.8px at 70px 150px, #fff6, transparent), radial-gradient(1.1px 1.1px at 170px 190px, #ffd25799, transparent);
+  background-size: 230px 230px; animation: drift 140s linear infinite; }
+@keyframes drift { to { transform: translate(230px, 230px); } }
+@media (prefers-reduced-motion: reduce) { body::after { animation: none; } }
+
+#app { height: 100%; max-width: 600px; margin: 0 auto; }
+.screen { min-height: 100%; display: flex; flex-direction: column; padding: calc(12px + var(--safe-top)) 16px calc(16px + var(--safe-bottom)); gap: 12px; animation: screen-in 0.28s ease-out; }
+.screen.tabbed { padding-bottom: calc(96px + var(--safe-bottom)); }
+@keyframes screen-in { from { opacity: 0; transform: translateY(10px); } }
+h1, h2, p { margin: 0; }
+button { font: inherit; color: inherit; }
+.ic { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.ic.fill { fill: currentColor; stroke: none; }
+
+/* ボタン：下に厚みがあり、押すと沈む。主（金・水色）／副（紺）／弱（すけた色）の3段階 */
+.btn {
+  --c: var(--s3); --d: #171c55; --ink: var(--text);
+  border: 0; border-radius: var(--r-m); padding: 12px 16px; min-height: 48px; width: 100%; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-align: center;
+  font-weight: 800; font-size: 15px; line-height: 1.25; color: var(--ink);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 82%, #fff), var(--c) 55%); box-shadow: 0 4px 0 var(--d);
+  transition: transform 0.07s, box-shadow 0.07s, opacity 0.2s; margin-bottom: 4px;
+}
+.btn:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 0 0 var(--d); }
+.btn:disabled { opacity: 0.4; }
+.btn.primary { --c: var(--accent); --d: var(--accent-d); --ink: #03213a; }
+.btn.fire, .btn.gold { --c: var(--gold); --d: var(--gold-d); --ink: #3a2300; }
+.btn.danger { --c: var(--bad); --d: var(--bad-d); --ink: #fff; }
+.btn.quiet { background: rgba(255, 255, 255, 0.07); box-shadow: none; margin-bottom: 0; color: var(--dim); }
+.btn.quiet:active:not(:disabled) { transform: scale(0.97); }
+.btn.small { width: auto; min-height: 40px; padding: 8px 14px; font-size: 13px; border-radius: 12px; }
+.btn.icon { width: 44px; min-height: 44px; padding: 0; flex: none; border-radius: 14px; }
+.btn.big { min-height: 60px; font-size: 19px; border-radius: 20px; letter-spacing: 0.04em; }
+.btn.fire { position: relative; }
+.btn.fire small { font-weight: 800; opacity: 0.75; }
+.btn.fire.fusion { --c: #ff8a3d; --d: #b3470b; background: linear-gradient(180deg, #fff6c9, #ffcc3d 40%, #ff7a2e); }
+
+.chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 700; background: rgba(255, 255, 255, 0.09); white-space: nowrap; }
+.chip.good { background: color-mix(in srgb, var(--good) 22%, transparent); color: var(--good); }
+.chip.ok { background: color-mix(in srgb, var(--accent) 20%, transparent); color: var(--accent); }
+.chip.bad { background: color-mix(in srgb, var(--bad) 22%, transparent); color: #ff8a9a; }
+.chip.weak { background: color-mix(in srgb, var(--weak) 20%, transparent); color: var(--weak); }
+.chip.tag { background: color-mix(in srgb, var(--accent) 16%, transparent); color: #bdf3ff; }
+.chip.hintchip { color: var(--dim); background: rgba(255, 255, 255, 0.05); }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.mini-atom { display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 4px; border-radius: 99px; font-size: 12px; font-weight: 900; box-shadow: inset 0 -2px 3px rgba(0, 0, 0, 0.3); }
+.meter { height: 8px; border-radius: 99px; background: rgba(0, 0, 0, 0.35); overflow: hidden; }
+.meter i { display: block; height: 100%; border-radius: 99px; background: var(--w); transition: width 0.5s ease-out; }
+.stars { display: inline-flex; gap: 1px; color: rgba(255, 255, 255, 0.18); }
+.stars .ic { width: 14px; height: 14px; }
+.stars .on { color: var(--gold); }
+
+/* 画面の上の帯 */
+.segs { display: flex; gap: 4px; padding: 4px; border-radius: 16px; background: rgba(0, 0, 0, 0.3); }
+.seg { flex: 1; border: 0; border-radius: 12px; min-height: 40px; padding: 6px 8px; font-weight: 800; font-size: 13px; color: var(--dim); background: none; cursor: pointer; transition: background 0.2s, color 0.2s; }
+.seg.on { background: var(--s3); color: #fff; box-shadow: 0 2px 0 rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.14); }
+.pills { display: flex; gap: 8px; overflow-x: auto; margin: 0 -16px; padding: 2px 16px 6px; scrollbar-width: none; flex: none; }
+.pills::-webkit-scrollbar { display: none; }
+.pill { flex: none; border: 0; border-radius: 99px; min-height: 40px; padding: 6px 14px; font-weight: 800; font-size: 13px; color: var(--dim); background: rgba(255, 255, 255, 0.07); cursor: pointer; white-space: nowrap; }
+.pill small { font-weight: 700; opacity: 0.7; margin-left: 4px; }
+.pill.on { background: var(--w); color: #06122c; }
+
+/* 下のタブ */
+.tabbar { position: fixed; left: 50%; bottom: 0; transform: translateX(-50%); width: 100%; max-width: 600px; z-index: 30; display: flex; padding: 6px 8px calc(6px + var(--safe-bottom)); background: rgba(11, 14, 42, 0.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 -1px 0 var(--line); }
+.tab { position: relative; flex: 1; background: none; border: 0; min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11px; font-weight: 800; color: var(--mute); cursor: pointer; border-radius: 14px; transition: color 0.2s; }
+.tab .ic { width: 26px; height: 26px; transition: transform 0.25s var(--pop); }
+.tab.on { color: var(--accent); }
+.tab.on .ic { transform: translateY(-2px) scale(1.12); filter: drop-shadow(0 0 8px color-mix(in srgb, var(--accent) 70%, transparent)); }
+.tab:active .ic { transform: scale(0.88); }
+.tab-dot { position: absolute; top: 4px; left: 50%; margin-left: 8px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 99px; background: var(--bad); color: #fff; font-size: 11px; line-height: 18px; }
+
+/* 下から出る板（お知らせ・カード・クイズ） */
+.overlay { position: fixed; inset: 0; z-index: 50; background: rgba(4, 6, 22, 0.72); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); display: flex; align-items: flex-end; justify-content: center; animation: fade 0.2s; }
+.overlay-box { width: 100%; max-width: 520px; max-height: 92dvh; overflow: auto; border-radius: 28px 28px 0 0; animation: sheet 0.32s cubic-bezier(0.2, 0.9, 0.3, 1); overscroll-behavior: contain; }
+@keyframes fade { from { opacity: 0; } }
+@keyframes sheet { from { transform: translateY(60%); opacity: 0.4; } }
+@media (min-width: 620px) and (min-height: 700px) { .overlay { align-items: center; padding: 24px; } .overlay-box { border-radius: 28px; } }
+.card { position: relative; background: linear-gradient(180deg, #232b6c, var(--s1) 180px); padding: 26px 16px calc(16px + var(--safe-bottom)); display: flex; flex-direction: column; gap: 12px; text-align: center; user-select: text; -webkit-user-select: text; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16); }
+.card::before { content: ''; position: absolute; top: 9px; left: 50%; width: 40px; height: 5px; margin-left: -20px; border-radius: 99px; background: rgba(255, 255, 255, 0.22); }
+.card-new { background: linear-gradient(180deg, #5a4712, #2a2456 150px, var(--s1) 260px); }
+.card-banner { color: var(--gold); font-weight: 900; font-size: 15px; letter-spacing: 0.08em; }
+.card-new .card-banner { font-size: 20px; animation: banner 0.5s var(--pop); text-shadow: 0 0 18px rgba(255, 204, 61, 0.7); }
+@keyframes banner { from { transform: scale(0.4); opacity: 0; } }
+.card-figure { position: relative; border-radius: var(--r-l); padding: 6px; background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.13), rgba(0, 0, 0, 0.22) 75%); overflow: hidden; }
+.card-new .card-figure::before { content: ''; position: absolute; inset: -60%; background: repeating-conic-gradient(rgba(255, 220, 120, 0.2) 0 9deg, transparent 9deg 18deg); animation: spin 22s linear infinite; }
+.card-figure > * { position: relative; }
+.card-name { font-size: 22px; font-weight: 900; line-height: 1.3; }
+.card-formula { font-size: 18px; color: var(--accent); font-weight: 800; margin-top: -8px; }
+.card-tags { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px; }
+.card-section { text-align: left; background: rgba(0, 0, 0, 0.24); border-radius: var(--r-m); padding: 12px; font-size: 14.5px; }
+.card-section b { display: block; font-size: 12px; color: var(--gold); letter-spacing: 0.04em; margin-bottom: 2px; }
+.card-section.exam { box-shadow: inset 3px 0 0 var(--gold); }
+.card-count, .result-note { font-size: 13px; color: var(--dim); }
+.howto { text-align: left; display: flex; flex-direction: column; gap: 10px; font-size: 14.5px; }
+.howto b { color: var(--gold); }
+@keyframes spin { to { transform: rotate(360deg); } }
+.mol-pic { display: block; margin: 0 auto; max-width: 100%; }
+.mol-pic.big { cursor: grab; }
+.card-spin-tip { position: absolute; right: 12px; bottom: 8px; font-size: 11px; color: var(--dim); }

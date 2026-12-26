@@ -1,0 +1,16 @@
+{
+  "name": "ケミバト｜元素をつないで、化合物でたたかえ",
+  "short_name": "ケミバト",
+  "description": "元素の札をつないで化合物を作り、その働きで敵をたおす化学バトルゲーム。",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1030",
+  "theme_color": "#0c1030",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
